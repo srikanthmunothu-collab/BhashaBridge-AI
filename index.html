@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BhashaBridge AI</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5ff;
+  color: #172554;
+}
+header {
+  background: #1646c5;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+header p {
+  margin-bottom: 0;
+}
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #0001;
+}
+h2 {
+  text-align: center;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #ccd3e5;
+  border-radius: 10px;
+  font-size: 16px;
+}
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #1646c5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+button.secondary {
+  background: #087e65;
+}
+button:active {
+  opacity: .8;
+}
+.result {
+  background: #eef4ff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  min-height: 65px;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌐 BhashaBridge AI</h1>
+<p>Breaking Language Barriers with Voice AI</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Live Voice Translator</h2>
+
+<label>Speak in your language</label>
+<select id="source">
+<option value="te-IN">Telugu</option>
+<option value="ta-IN">Tamil</option>
+<option value="en-IN">English</option>
+<option value="hi-IN">Hindi</option>
+</select>
+
+<label>Translate into</label>
+<select id="target">
+<option value="ta">Tamil</option>
+<option value="te">Telugu</option>
+<option value="en">English</option>
+<option value="hi">Hindi</option>
+</select>
+
+<label>Your message</label>
+<textarea id="message" placeholder="Speak or type your message here..."></textarea>
+
+<button onclick="startListening()">🎤 Speak Now</button>
+<button class="secondary" onclick="translateMessage()">Translate Message</button>
+
+<h3>Translated Message</h3>
+<div class="result" id="output">
+Your translation will appear here.
+</div>
+
+<button onclick="speakTranslation()">🔊 Play Translation</button>
+<button onclick="clearAll()">Clear</button>
+</div>
+</div>
+
+<footer>
+BhashaBridge AI | Made for India ❤️
+</footer>
+
+<script>
+let translatedText = "";
+
+function startListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Speech recognition is not supported in this browser. Try Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = document.getElementById("source").value;
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+    document.getElementById("message").value =
+      event.results[0][0].transcript;
+  };
+
+  recognition.onerror = function() {
+    alert("Voice recognition failed. Please try again.");
+  };
+
+  recognition.start();
+}
+
+async function translateMessage() {
+  const message = document.getElementById("message").value.trim();
+  const target = document.getElementById("target").value;
+  const source = document.getElementById("source").value.split("-")[0];
+
+  if (!message) {
+    alert("Please speak or type a message first.");
+    return;
+  }
+
+  const output = document.getElementById("output");
+  output.textContent = "Translating...";
+
+  try {
+    const url = "https://api.mymemory.translated.net/get?q="
+      + encodeURIComponent(message)
+      + "&langpair=" + source + "|" + target;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (data.responseStatus !== 200) {
+      throw new Error("Translation unavailable");
+    }
+
+    translatedText = data.responseData.translatedText;
+    output.textContent = translatedText;
+
+  } catch (error) {
+    output.textContent =
+      "Translation unavailable. Please check your internet connection and try again.";
+  }
+}
+
+function speakTranslation() {
+  if (!translatedText) {
+    alert("Translate a message first.");
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(translatedText);
+  const language = document.getElementById("target").value;
+
+  speech.lang = language === "ta" ? "ta-IN" :
+                language === "te" ? "te-IN" :
+                language === "hi" ? "hi-IN" : "en-IN";
+
+  window.speechSynthesis.speak(speech);
+}
+
+function clearAll() {
+  document.getElementById("message").value = "";
+  document.getElementById("output").textContent =
+    "Your translation will appear here.";
+  translatedText = "";
+}
+</script>
+
+</body>
+</html>
