@@ -1,0 +1,8 @@
+{
+  "name": "bhashabridge-ai",
+  "version": "1.0.0",
+  "description": "Multilingual voice communication platform",
+  "scripts": {
+    "start": "echo BhashaBridge AI"
+  }
+}
