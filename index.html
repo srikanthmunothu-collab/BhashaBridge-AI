@@ -5,225 +5,903 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BhashaBridge AI</title>
+
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
+
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
-  background: #f2f5ff;
+  background: #f1f5ff;
   color: #172554;
+  min-height: 100vh;
 }
+
 header {
-  background: #1646c5;
+  background: linear-gradient(135deg, #1646c5, #612bd5);
   color: white;
+  padding: 28px 18px;
   text-align: center;
-  padding: 25px 12px;
 }
+
 header h1 {
-  margin: 0;
-  font-size: 27px;
+  font-size: 29px;
+  margin-bottom: 9px;
 }
+
 header p {
-  margin-bottom: 0;
+  font-size: 14px;
+  opacity: 0.9;
 }
+
+.logo {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
 .container {
-  max-width: 500px;
-  margin: 25px auto;
-  padding: 15px;
+  max-width: 650px;
+  margin: 22px auto;
+  padding: 0 15px 35px;
 }
+
 .card {
   background: white;
   padding: 22px;
   border-radius: 18px;
-  box-shadow: 0 4px 15px #0001;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 20px rgba(30, 60, 120, 0.08);
 }
-h2 {
-  text-align: center;
+
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
 }
+
+.description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.language-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-box {
+  flex: 1;
+}
+
 label {
   display: block;
-  margin-top: 15px;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+select {
+  width: 100%;
+  padding: 13px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8faff;
+  font-size: 14px;
+}
+
+.swap-button {
+  margin-top: 22px;
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  background: #e4eaff;
+  color: #1646c5;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #1646c5;
+}
+
+button {
+  cursor: pointer;
   font-weight: bold;
 }
-select, textarea {
+
+.primary-button {
   width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 1px solid #ccd3e5;
-  border-radius: 10px;
-  font-size: 16px;
-}
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
   background: #1646c5;
   color: white;
-  border: none;
-  border-radius: 10px;
   font-size: 16px;
-  font-weight: bold;
+  margin-top: 13px;
 }
-button.secondary {
-  background: #087e65;
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
-button:active {
-  opacity: .8;
-}
-.result {
-  background: #eef4ff;
+
+.mic-button {
+  width: 100%;
   padding: 15px;
-  border-radius: 10px;
-  margin-top: 15px;
-  min-height: 65px;
+  border: none;
+  border-radius: 12px;
+  background: #e9eaff;
+  color: #3828a8;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.mic-button.listening {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.result-box {
+  background: #f0f5ff;
+  border: 1px solid #dbeafe;
+  padding: 17px;
+  border-radius: 12px;
+  min-height: 90px;
+  font-size: 17px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
+
+.result-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #64748b;
+  margin-bottom: 9px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.secondary-button {
+  flex: 1;
+  padding: 13px 8px;
+  margin-top: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #1646c5;
+  font-size: 14px;
+}
+
+.status {
+  padding: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.status.error {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.status.success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  padding: 13px;
+  border-radius: 12px;
+  background: #eef2ff;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message.translated {
+  background: #ecfdf5;
+}
+
+.message small {
+  display: block;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
 footer {
   text-align: center;
   padding: 20px;
   color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 16px;
+  }
+  header h1 {
+    font-size: 25px;
+  }
+  .language-row {
+    gap: 6px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🌐 BhashaBridge AI</h1>
-<p>Breaking Language Barriers with Voice AI</p>
+  <div class="logo">🌐</div>
+  <h1>BhashaBridge AI</h1>
+  <p>Speak freely. Understand everyone.</p>
+  <p>Breaking language barriers across India</p>
 </header>
 
-<div class="container">
-<div class="card">
-<h2>Live Voice Translator</h2>
+<main class="container">
 
-<label>Speak in your language</label>
-<select id="source">
-<option value="te-IN">Telugu</option>
-<option value="ta-IN">Tamil</option>
-<option value="en-IN">English</option>
-<option value="hi-IN">Hindi</option>
-</select>
+  <section class="card">
+    <h2>🌍 Choose Languages</h2>
+    <p class="description">
+      Select the language you speak and the language
+      you want the other person to understand.
+    </p>
 
-<label>Translate into</label>
-<select id="target">
-<option value="ta">Tamil</option>
-<option value="te">Telugu</option>
-<option value="en">English</option>
-<option value="hi">Hindi</option>
-</select>
+    <div class="language-row">
+      <div class="language-box">
+        <label for="sourceLanguage">I speak</label>
+        <select id="sourceLanguage">
+          <option value="te">Telugu</option>
+          <option value="ta">Tamil</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
 
-<label>Your message</label>
-<textarea id="message" placeholder="Speak or type your message here..."></textarea>
+      <button class="swap-button" id="swapButton"
+        aria-label="Swap languages">⇄</button>
 
-<button onclick="startListening()">🎤 Speak Now</button>
-<button class="secondary" onclick="translateMessage()">Translate Message</button>
+      <div class="language-box">
+        <label for="targetLanguage">Translate into</label>
+        <select id="targetLanguage">
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+    </div>
+  </section>
 
-<h3>Translated Message</h3>
-<div class="result" id="output">
-Your translation will appear here.
-</div>
+  <section class="card">
+    <h2>🎤 Voice Translator</h2>
+    <p class="description">
+      Speak into your phone. BhashaBridge AI will
+      translate your words into the selected language.
+    </p>
 
-<button onclick="speakTranslation()">🔊 Play Translation</button>
-<button onclick="clearAll()">Clear</button>
-</div>
-</div>
+    <label for="inputText">Your message</label>
+    <textarea id="inputText"
+      placeholder="Type your message here or use the microphone..."></textarea>
+
+    <button class="mic-button" id="micButton">
+      🎙️ Start Speaking
+    </button>
+
+    <button class="primary-button" id="translateButton">
+      Translate Message →
+    </button>
+
+    <div id="status" class="status" role="status"
+      aria-live="polite">
+      Ready! Choose your languages and start.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>✨ Translation Result</h2>
+    <div class="result-label">TRANSLATED MESSAGE</div>
+
+    <div class="result-box" id="translatedText"
+      aria-live="polite">
+      Your translated message will appear here.
+    </div>
+
+    <div class="action-row">
+      <button class="secondary-button" id="speakButton">
+        🔊 Speak Translation
+      </button>
+      <button class="secondary-button" id="copyButton">
+        📋 Copy Text
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📞 Two-Way Conversation</h2>
+    <p class="description">
+      Customer and delivery partner can take turns
+      speaking in their own languages on the same phone.
+    </p>
+
+    <button class="primary-button" id="switchButton">
+      Switch Speaker Language
+    </button>
+
+    <div class="conversation" id="conversation">
+      <div class="message">
+        <small>Conversation</small>
+        Your conversation will appear here.
+      </div>
+    </div>
+
+    <button class="secondary-button" id="clearButton">
+      Clear Conversation
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>💡 Example Use Case</h2>
+    <p class="description">
+      A Telugu-speaking customer orders food in Tamil Nadu.
+      The delivery partner speaks only Tamil.
+    </p>
+    <div class="message">
+      <small>Customer speaks Telugu</small>
+      నా చిరునామా బస్ స్టాండ్ దగ్గర ఉంది.
+    </div>
+    <div class="message translated">
+      <small>Tamil translation</small>
+      எனது முகவரி பேருந்து நிலையத்திற்கு அருகில் உள்ளது.
+    </div>
+    <p class="description">
+      Both people can understand each other without
+      needing to know the other's language.
+    </p>
+  </section>
+
+</main>
 
 <footer>
-BhashaBridge AI | Made for India ❤️
+  <p><strong>BhashaBridge AI</strong></p>
+  <p>Created by SRIKANTH BANOTHU</p>
+  <p>Voice-first multilingual communication prototype</p>
+  <p>Built for SCALER × Wispr Flow Hackathon</p>
 </footer>
 
 <script>
-let translatedText = "";
+"use strict";
 
-function startListening() {
+// ------------------------------------
+// 1. Get page elements
+// ------------------------------------
+
+const sourceLanguage =
+  document.getElementById("sourceLanguage");
+
+const targetLanguage =
+  document.getElementById("targetLanguage");
+
+const inputText =
+  document.getElementById("inputText");
+
+const translatedText =
+  document.getElementById("translatedText");
+
+const statusBox =
+  document.getElementById("status");
+
+const micButton =
+  document.getElementById("micButton");
+
+const translateButton =
+  document.getElementById("translateButton");
+
+const speakButton =
+  document.getElementById("speakButton");
+
+const copyButton =
+  document.getElementById("copyButton");
+
+const conversation =
+  document.getElementById("conversation");
+
+// ------------------------------------
+// 2. Language information
+// ------------------------------------
+
+const languages = {
+  te: {
+    name: "Telugu",
+    speech: "te-IN"
+  },
+  ta: {
+    name: "Tamil",
+    speech: "ta-IN"
+  },
+  en: {
+    name: "English",
+    speech: "en-IN"
+  },
+  hi: {
+    name: "Hindi",
+    speech: "hi-IN"
+  }
+};
+
+// ------------------------------------
+// 3. Application state
+// ------------------------------------
+
+let recognition = null;
+let listening = false;
+let lastTranslation = "";
+let currentSpeaker = "customer";
+let conversationCount = 0;
+
+// ------------------------------------
+// 4. Display status messages
+// ------------------------------------
+
+function showStatus(message, type = "normal") {
+  statusBox.textContent = message;
+  statusBox.className = "status";
+
+  if (type === "error") {
+    statusBox.classList.add("error");
+  }
+
+  if (type === "success") {
+    statusBox.classList.add("success");
+  }
+}
+
+// ------------------------------------
+// 5. Get selected language
+// ------------------------------------
+
+function getSourceCode() {
+  return sourceLanguage.value;
+}
+
+function getTargetCode() {
+  return targetLanguage.value;
+}
+
+function getSourceName() {
+  return languages[getSourceCode()].name;
+}
+
+function getTargetName() {
+  return languages[getTargetCode()].name;
+}
+
+// ------------------------------------
+// 6. Swap languages
+// ------------------------------------
+
+document.getElementById("swapButton")
+  .addEventListener("click", function() {
+
+    const oldSource = sourceLanguage.value;
+
+    sourceLanguage.value = targetLanguage.value;
+    targetLanguage.value = oldSource;
+
+    showStatus("Languages swapped successfully.", "success");
+  });
+
+// ------------------------------------
+// 7. Translate text using MyMemory
+// ------------------------------------
+
+async function translateMessage(text) {
+
+  if (!text.trim()) {
+    throw new Error("Please enter or speak a message.");
+  }
+
+  if (getSourceCode() === getTargetCode()) {
+    throw new Error("Please select two different languages.");
+  }
+
+  const pair =
+    getSourceCode() + "|" + getTargetCode();
+
+  const url =
+    "https://api.mymemory.translated.net/get?q=" +
+    encodeURIComponent(text) +
+    "&langpair=" + encodeURIComponent(pair);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Translation service is unavailable.");
+  }
+
+  const data = await response.json();
+
+  if (data.responseStatus !== 200 ||
+      !data.responseData ||
+      !data.responseData.translatedText) {
+    throw new Error("Could not translate this message.");
+  }
+
+  return data.responseData.translatedText;
+}
+
+// ------------------------------------
+// 8. Add message to conversation
+// ------------------------------------
+
+function addConversationMessage(original, translated) {
+
+  conversationCount++;
+
+  const sourceName = getSourceName();
+  const targetName = getTargetName();
+
+  const first = document.createElement("div");
+  first.className = "message";
+
+  const firstLabel = document.createElement("small");
+  firstLabel.textContent =
+    currentSpeaker + " • " + sourceName;
+
+  const firstText = document.createElement("div");
+  firstText.textContent = original;
+
+  first.appendChild(firstLabel);
+  first.appendChild(firstText);
+
+  const second = document.createElement("div");
+  second.className = "message translated";
+
+  const secondLabel = document.createElement("small");
+  secondLabel.textContent =
+    "Translation • " + targetName;
+
+  const secondText = document.createElement("div");
+  secondText.textContent = translated;
+
+  second.appendChild(secondLabel);
+  second.appendChild(secondText);
+
+  if (conversationCount === 1) {
+    conversation.innerHTML = "";
+  }
+
+  conversation.appendChild(first);
+  conversation.appendChild(second);
+}
+
+// ------------------------------------
+// 9. Handle translation button
+// ------------------------------------
+
+translateButton.addEventListener("click", async function() {
+
+  const original = inputText.value.trim();
+
+  if (!original) {
+    showStatus("Please enter a message first.", "error");
+    return;
+  }
+
+  translateButton.disabled = true;
+  translateButton.textContent = "Translating...";
+
+  showStatus("Connecting to translation service...");
+
+  try {
+
+    const result = await translateMessage(original);
+
+    lastTranslation = result;
+
+    translatedText.textContent = result;
+
+    addConversationMessage(original, result);
+
+    showStatus("Translation completed successfully!", "success");
+
+  } catch (error) {
+
+    showStatus(error.message, "error");
+
+  } finally {
+
+    translateButton.disabled = false;
+    translateButton.textContent = "Translate Message →";
+  }
+});
+
+// ------------------------------------
+// 10. Speech recognition support
+// ------------------------------------
+
+function createRecognition() {
+
   const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    alert("Speech recognition is not supported in this browser. Try Chrome.");
-    return;
+    showStatus(
+      "Speech recognition is not supported. Try Chrome on Android.",
+      "error"
+    );
+    return null;
   }
 
-  const recognition = new SpeechRecognition();
-  recognition.lang = document.getElementById("source").value;
-  recognition.interimResults = false;
+  const engine = new SpeechRecognition();
 
-  recognition.onresult = function(event) {
-    document.getElementById("message").value =
+  engine.lang = languages[getSourceCode()].speech;
+  engine.continuous = false;
+  engine.interimResults = false;
+
+  engine.onstart = function() {
+    listening = true;
+    micButton.classList.add("listening");
+    micButton.textContent = "🔴 Listening... Speak now";
+    showStatus("Listening to your voice...");
+  };
+
+  engine.onresult = function(event) {
+    const speech =
       event.results[0][0].transcript;
+
+    inputText.value = speech;
+
+    showStatus("Voice captured! Tap Translate Message.", "success");
   };
 
-  recognition.onerror = function() {
-    alert("Voice recognition failed. Please try again.");
+  engine.onerror = function(event) {
+    showStatus(
+      "Microphone error: " + event.error +
+      ". Check microphone permission.",
+      "error"
+    );
   };
 
-  recognition.start();
+  engine.onend = function() {
+    listening = false;
+    micButton.classList.remove("listening");
+    micButton.textContent = "🎙️ Start Speaking";
+  };
+
+  return engine;
 }
 
-async function translateMessage() {
-  const message = document.getElementById("message").value.trim();
-  const target = document.getElementById("target").value;
-  const source = document.getElementById("source").value.split("-")[0];
+// ------------------------------------
+// 11. Start and stop microphone
+// ------------------------------------
 
-  if (!message) {
-    alert("Please speak or type a message first.");
+micButton.addEventListener("click", function() {
+
+  if (listening && recognition) {
+    recognition.stop();
     return;
   }
 
-  const output = document.getElementById("output");
-  output.textContent = "Translating...";
+  recognition = createRecognition();
+
+  if (!recognition) {
+    return;
+  }
 
   try {
-    const url = "https://api.mymemory.translated.net/get?q="
-      + encodeURIComponent(message)
-      + "&langpair=" + source + "|" + target;
-
-    const response = await fetch(url);
-    const data = await response.json();
-
-    if (data.responseStatus !== 200) {
-      throw new Error("Translation unavailable");
-    }
-
-    translatedText = data.responseData.translatedText;
-    output.textContent = translatedText;
-
+    recognition.start();
   } catch (error) {
-    output.textContent =
-      "Translation unavailable. Please check your internet connection and try again.";
+    showStatus("Please try starting the microphone again.", "error");
   }
-}
+});
+
+// ------------------------------------
+// 12. Speak translated text
+// ------------------------------------
 
 function speakTranslation() {
-  if (!translatedText) {
-    alert("Translate a message first.");
+
+  if (!lastTranslation) {
+    showStatus("Translate a message first.", "error");
     return;
   }
 
-  const speech = new SpeechSynthesisUtterance(translatedText);
-  const language = document.getElementById("target").value;
+  if (!("speechSynthesis" in window)) {
+    showStatus("Speech output is not supported in this browser.", "error");
+    return;
+  }
 
-  speech.lang = language === "ta" ? "ta-IN" :
-                language === "te" ? "te-IN" :
-                language === "hi" ? "hi-IN" : "en-IN";
+  window.speechSynthesis.cancel();
+
+  const speech =
+    new SpeechSynthesisUtterance(lastTranslation);
+
+  speech.lang = languages[getTargetCode()].speech;
+  speech.rate = 0.9;
+  speech.pitch = 1;
+
+  speech.onstart = function() {
+    showStatus("Speaking translated message...");
+  };
+
+  speech.onend = function() {
+    showStatus("Speech completed.", "success");
+  };
 
   window.speechSynthesis.speak(speech);
 }
 
-function clearAll() {
-  document.getElementById("message").value = "";
-  document.getElementById("output").textContent =
-    "Your translation will appear here.";
-  translatedText = "";
-}
-</script>
+speakButton.addEventListener(
+  "click",
+  speakTranslation
+);
 
+// ------------------------------------
+// 13. Copy translated text
+// ------------------------------------
+
+copyButton.addEventListener("click", async function() {
+
+  if (!lastTranslation) {
+    showStatus("There is no translation to copy.", "error");
+    return;
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(lastTranslation);
+
+    showStatus("Translation copied!", "success");
+
+  } catch (error) {
+
+    showStatus("Copy not supported. Select the text manually.", "error");
+  }
+});
+
+// ------------------------------------
+// 14. Switch speaker
+// ------------------------------------
+
+document.getElementById("switchButton")
+  .addEventListener("click", function() {
+
+    const oldSource = sourceLanguage.value;
+
+    sourceLanguage.value = targetLanguage.value;
+    targetLanguage.value = oldSource;
+
+    currentSpeaker =
+      currentSpeaker === "customer"
+        ? "delivery partner"
+        : "customer";
+
+    lastTranslation = "";
+    translatedText.textContent =
+      "The next translation will appear here.";
+
+    inputText.value = "";
+
+    showStatus(
+      "Now " + currentSpeaker +
+      " can speak in " + getSourceName() + ".",
+      "success"
+    );
+  });
+
+// ------------------------------------
+// 15. Clear conversation
+// ------------------------------------
+
+document.getElementById("clearButton")
+  .addEventListener("click", function() {
+
+    conversation.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "message";
+
+    const label = document.createElement("small");
+    label.textContent = "Conversation";
+
+    const content = document.createElement("div");
+    content.textContent = "Your conversation will appear here.";
+
+    message.appendChild(label);
+    message.appendChild(content);
+
+    conversation.appendChild(message);
+
+    conversationCount = 0;
+
+    showStatus("Conversation cleared.", "success");
+  });
+
+// ------------------------------------
+// 16. Update microphone language
+// ------------------------------------
+
+sourceLanguage.addEventListener("change", function() {
+
+  if (listening && recognition) {
+    recognition.stop();
+  }
+
+  showStatus(
+    "Input language changed to " + getSourceName() + "."
+  );
+});
+
+targetLanguage.addEventListener("change", function() {
+
+  lastTranslation = "";
+
+  translatedText.textContent =
+    "Your translated message will appear here.";
+
+  showStatus(
+    "Output language changed to " + getTargetName() + "."
+  );
+});
+
+// ------------------------------------
+// 17. Welcome message
+// ------------------------------------
+
+function initializeApp() {
+
+  showStatus(
+    "Welcome to BhashaBridge AI! " +
+    "Select your languages to begin."
+  );
+
+  console.log("BhashaBridge AI started.");
+
+  console.log("Available languages:", languages);
+
+  console.log("Application ready.");
+}
+
+// ------------------------------------
+// 18. Start application
+// ------------------------------------
+
+initializeApp();
+
+</script>
 </body>
-</html>
+  </html>
+  
